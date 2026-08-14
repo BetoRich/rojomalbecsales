@@ -1,0 +1,556 @@
+<title>Pedidos Rojo Malbec</title>
+<style>
+  :root {
+    --bg: #FBF7F1;
+    --surface: #FFFFFF;
+    --surface-2: #F3ECE1;
+    --ink: #2A1810;
+    --ink-soft: #6B5847;
+    --border: #E6DBCB;
+    --accent: #7A0C13;
+    --accent-soft: #F4E2E0;
+    --gold: #A9791F;
+    --gold-soft: #F6ECD6;
+    --good: #2F6B3D;
+    --good-soft: #E4F0E4;
+    --bad: #A13328;
+    --bad-soft: #F6E2DF;
+    --shadow: 0 1px 2px rgba(42,24,16,0.06), 0 4px 14px rgba(42,24,16,0.05);
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1B140F;
+      --surface: #241B14;
+      --surface-2: #2E2318;
+      --ink: #F1E6D8;
+      --ink-soft: #BBA88F;
+      --border: #40311F;
+      --accent: #E0666B;
+      --accent-soft: #3A1E1D;
+      --gold: #E0B25C;
+      --gold-soft: #3A2E17;
+      --good: #7FCB8F;
+      --good-soft: #1E3320;
+      --bad: #E58278;
+      --bad-soft: #3B211D;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1B140F;
+    --surface: #241B14;
+    --surface-2: #2E2318;
+    --ink: #F1E6D8;
+    --ink-soft: #BBA88F;
+    --border: #40311F;
+    --accent: #E0666B;
+    --accent-soft: #3A1E1D;
+    --gold: #E0B25C;
+    --gold-soft: #3A2E17;
+    --good: #7FCB8F;
+    --good-soft: #1E3320;
+    --bad: #E58278;
+    --bad-soft: #3B211D;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  header.page { margin-bottom: 28px; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", ui-serif, serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 4px 0 6px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .sub { color: var(--ink-soft); font-size: 14.5px; max-width: 62ch; }
+
+  section { margin-top: 34px; }
+  h2 {
+    font-family: Georgia, "Times New Roman", ui-serif, serif;
+    font-size: 20px;
+    margin: 0 0 4px;
+    color: var(--ink);
+  }
+  .section-hint { color: var(--ink-soft); font-size: 13px; margin: 0 0 14px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  /* Summary tiles */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+  }
+  .tile .label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .tile .value {
+    font-variant-numeric: tabular-nums;
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 6px;
+    color: var(--ink);
+  }
+  .tile.accent .value { color: var(--accent); }
+  .tile.good .value { color: var(--good); }
+  .tile.pct .value { color: var(--gold); }
+
+  /* Price list */
+  .price-table { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .cat-row td {
+    background: var(--surface-2);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 7px 14px;
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .prod-name { font-weight: 600; }
+
+  input.ref-input {
+    width: 100px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--gold-soft);
+    color: var(--ink);
+  }
+  input.ref-input:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+    background: var(--surface);
+  }
+  input.ref-input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill.good { background: var(--good-soft); color: var(--good); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .pill.muted { background: var(--surface-2); color: var(--ink-soft); }
+
+  /* Order builder */
+  .order-add {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  select, .qty-input {
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+  }
+  select { flex: 1 1 320px; min-width: 220px; }
+  .qty-input { width: 90px; text-align: center; font-variant-numeric: tabular-nums; }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  button:focus-visible, select:focus-visible, .qty-input:focus-visible, input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .btn-add { background: var(--accent); color: #FBF7F1; }
+  .btn-add:hover { filter: brightness(1.08); }
+  .btn-remove {
+    background: transparent;
+    color: var(--bad);
+    border: 1px solid var(--bad-soft);
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+  .btn-remove:hover { background: var(--bad-soft); }
+
+  .empty-order {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  tfoot td {
+    padding: 12px 14px;
+    font-weight: 700;
+    border-top: 2px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+
+  footer.note {
+    margin-top: 30px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  @media (max-width: 720px) {
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .tiles { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="page">
+    <div class="eyebrow">Rojo Malbec · Sales, Blends e Infusiones</div>
+    <h1>Sistema de pedidos y ganancia</h1>
+    <p class="sub">Cargá el precio Ref de tu proveedor una vez, armá el pedido eligiendo productos y cantidades, y mirá en vivo cuánto te tienen que pagar, cuánto le pagás al proveedor y cuál es tu ganancia.</p>
+  </header>
+
+  <section id="summary">
+    <div class="tiles">
+      <div class="tile accent">
+        <div class="label">Total a cobrar</div>
+        <div class="value" id="tile-cobrar">$0</div>
+      </div>
+      <div class="tile">
+        <div class="label">Total a pagar proveedor</div>
+        <div class="value" id="tile-pagar">$0</div>
+      </div>
+      <div class="tile good">
+        <div class="label">Ganancia</div>
+        <div class="value" id="tile-ganancia">$0</div>
+      </div>
+      <div class="tile pct">
+        <div class="label">Ganancia %</div>
+        <div class="value" id="tile-pct">0%</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2>Pedido</h2>
+    <p class="section-hint">Elegí un producto y una cantidad, y sumalo al pedido.</p>
+    <div class="card">
+      <div class="order-add">
+        <select id="prod-select" aria-label="Producto"></select>
+        <input type="number" id="qty-input" class="qty-input" min="1" step="1" value="1" aria-label="Cantidad" />
+        <button class="btn-add" id="btn-add">Agregar al pedido</button>
+      </div>
+      <div class="price-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th class="num">Cant.</th>
+              <th class="num">Venta unit.</th>
+              <th class="num">Ref unit.</th>
+              <th class="num">Subtotal venta</th>
+              <th class="num">Subtotal proveedor</th>
+              <th class="num">Ganancia</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="order-body"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Totales</td>
+              <td class="num" id="foot-venta">$0</td>
+              <td class="num" id="foot-proveedor">$0</td>
+              <td class="num" id="foot-ganancia">$0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <h2>Lista de precios</h2>
+    <p class="section-hint">El precio de venta viene del catálogo Rojo Malbec. Completá el precio Ref de tu proveedor (columna amarilla) — se guarda en este navegador.</p>
+    <div class="card">
+      <div class="price-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th class="num">Precio venta</th>
+              <th class="num">Precio Ref (proveedor)</th>
+              <th class="num">Ganancia unit.</th>
+              <th class="num">Margen %</th>
+            </tr>
+          </thead>
+          <tbody id="price-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="note">
+    Precios de venta: Catálogo Rojo Malbec. Precios Ref: cargados manualmente por vos desde preventa-rojomalbec.streamlit.app — se guardan solo en este navegador (localStorage), no se envían a ningún servidor.
+  </footer>
+</div>
+
+<script>
+  const PRODUCTS = [
+    { cat: "Pimientas", name: "Pimienta Roja y Pimienta Larga", precio: 20000 },
+    { cat: "Pimientas", name: "Pimienta Verde de Autor", precio: 8500 },
+    { cat: "Tés", name: "Rooibos: Ambar Africano", precio: 7500 },
+    { cat: "Tés", name: "Te Karak", precio: 7500 },
+    { cat: "Tés", name: "Te Pu-Erh Rojo Malbec", precio: 7500 },
+    { cat: "Vital", name: "VITAL TIPO QUESO · Perfil Parmesano Reserva", precio: 7500 },
+    { cat: "Vital", name: "Vital Caldo", precio: 7500 },
+    { cat: "Blends", name: "AJO A LAS HIERBAS GOURMET", precio: 5500 },
+    { cat: "Blends", name: "BBQ", precio: 5500 },
+    { cat: "Blends", name: "Curry Colombo", precio: 5500 },
+    { cat: "Blends", name: "España Profunda", precio: 7500 },
+    { cat: "Blends", name: "Glühwein", precio: 7500 },
+    { cat: "Blends", name: "Mole Mexicano", precio: 5500 },
+    { cat: "Blends", name: "Nanami Togarashi", precio: 5500 },
+    { cat: "Blends", name: "Panch Phoron", precio: 7500 },
+    { cat: "Blends", name: "Sloopy Joe", precio: 5500 },
+    { cat: "Blends", name: "ZA'ATAR", precio: 5500 },
+    { cat: "Sales", name: "Sal British", precio: 6000 },
+    { cat: "Sales", name: "Sal Esvanetian", precio: 6000 },
+    { cat: "Sales", name: "Sal Negra Tipo Hawaiana", precio: 6000 },
+    { cat: "Sales", name: "Sal al Malbec", precio: 6000 },
+    { cat: "Sales", name: "Sal de Limon y Chile (Suave)", precio: 6000 },
+    { cat: "Sales", name: "Sal de Rosas y Romero", precio: 6000 },
+    { cat: "Sales", name: "Sal del Desierto", precio: 11500 },
+  ];
+
+  const REF_KEY = "rojomalbec_ref_prices_v1";
+  const ORDER_KEY = "rojomalbec_order_v1";
+
+  function loadRefs() {
+    try { return JSON.parse(localStorage.getItem(REF_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function saveRefs(refs) {
+    localStorage.setItem(REF_KEY, JSON.stringify(refs));
+  }
+  function loadOrder() {
+    try { return JSON.parse(localStorage.getItem(ORDER_KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function saveOrder(order) {
+    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+  }
+
+  let refPrices = loadRefs();
+  let order = loadOrder();
+
+  const money = (n) => {
+    if (!isFinite(n)) return "—";
+    return "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  };
+  const pct = (n) => {
+    if (!isFinite(n)) return "—";
+    return (n * 100).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+  };
+
+  function refFor(name) {
+    const v = refPrices[name];
+    return typeof v === "number" && v > 0 ? v : null;
+  }
+
+  function renderPriceTable() {
+    const tbody = document.getElementById("price-body");
+    tbody.innerHTML = "";
+    let currentCat = null;
+    for (const p of PRODUCTS) {
+      if (p.cat !== currentCat) {
+        currentCat = p.cat;
+        const catRow = document.createElement("tr");
+        catRow.className = "cat-row";
+        catRow.innerHTML = `<td colspan="5">${currentCat}</td>`;
+        tbody.appendChild(catRow);
+      }
+      const ref = refFor(p.name);
+      const gan = ref !== null ? p.precio - ref : null;
+      const ganPct = ref !== null ? gan / p.precio : null;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="prod-name">${p.name}</td>
+        <td class="num">${money(p.precio)}</td>
+        <td class="num"><input type="number" class="ref-input" data-name="${p.name.replace(/"/g, '&quot;')}" min="0" step="1" placeholder="Cargar" value="${ref !== null ? ref : ""}" aria-label="Precio Ref proveedor para ${p.name}" /></td>
+        <td class="num">${gan !== null ? money(gan) : "—"}</td>
+        <td class="num">${ganPct !== null ? `<span class="pill ${ganPct >= 0 ? 'good' : 'bad'}">${pct(ganPct)}</span>` : '<span class="pill muted">Falta Ref</span>'}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    tbody.querySelectorAll(".ref-input").forEach((input) => {
+      input.addEventListener("input", (e) => {
+        const name = e.target.dataset.name;
+        const val = parseFloat(e.target.value);
+        if (e.target.value === "" || isNaN(val)) {
+          delete refPrices[name];
+        } else {
+          refPrices[name] = val;
+        }
+        saveRefs(refPrices);
+        renderPriceTable();
+        renderOrder();
+      });
+    });
+  }
+
+  function populateSelect() {
+    const sel = document.getElementById("prod-select");
+    sel.innerHTML = "";
+    let currentCat = null;
+    let optgroup = null;
+    for (const p of PRODUCTS) {
+      if (p.cat !== currentCat) {
+        currentCat = p.cat;
+        optgroup = document.createElement("optgroup");
+        optgroup.label = currentCat;
+        sel.appendChild(optgroup);
+      }
+      const opt = document.createElement("option");
+      opt.value = p.name;
+      opt.textContent = `${p.name} — ${money(p.precio)}`;
+      optgroup.appendChild(opt);
+    }
+  }
+
+  function renderOrder() {
+    const tbody = document.getElementById("order-body");
+    tbody.innerHTML = "";
+
+    if (order.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty-order">Todavía no agregaste productos al pedido.</td></tr>`;
+    }
+
+    let totalVenta = 0, totalProveedor = 0, refFaltante = false;
+
+    order.forEach((line, idx) => {
+      const product = PRODUCTS.find((p) => p.name === line.name);
+      if (!product) return;
+      const ref = refFor(product.name);
+      const subVenta = product.precio * line.qty;
+      const subProveedor = ref !== null ? ref * line.qty : null;
+      const gan = subProveedor !== null ? subVenta - subProveedor : null;
+
+      totalVenta += subVenta;
+      if (subProveedor !== null) totalProveedor += subProveedor;
+      else refFaltante = true;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="prod-name">${product.name}</td>
+        <td class="num">${line.qty}</td>
+        <td class="num">${money(product.precio)}</td>
+        <td class="num">${ref !== null ? money(ref) : '<span class="pill muted">Falta Ref</span>'}</td>
+        <td class="num">${money(subVenta)}</td>
+        <td class="num">${subProveedor !== null ? money(subProveedor) : "—"}</td>
+        <td class="num">${gan !== null ? `<span class="pill ${gan >= 0 ? 'good' : 'bad'}">${money(gan)}</span>` : "—"}</td>
+        <td><button class="btn-remove" data-idx="${idx}" aria-label="Quitar ${product.name} del pedido">Quitar</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("foot-venta").textContent = money(totalVenta);
+    document.getElementById("foot-proveedor").textContent = refFaltante ? money(totalProveedor) + " *" : money(totalProveedor);
+    const totalGanancia = totalVenta - totalProveedor;
+    document.getElementById("foot-ganancia").textContent = money(totalGanancia);
+
+    document.getElementById("tile-cobrar").textContent = money(totalVenta);
+    document.getElementById("tile-pagar").textContent = money(totalProveedor);
+    document.getElementById("tile-ganancia").textContent = money(totalGanancia);
+    document.getElementById("tile-pct").textContent = totalVenta > 0 ? pct(totalGanancia / totalVenta) : "0%";
+
+    tbody.querySelectorAll(".btn-remove").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const idx = parseInt(e.target.dataset.idx, 10);
+        order.splice(idx, 1);
+        saveOrder(order);
+        renderOrder();
+      });
+    });
+  }
+
+  document.getElementById("btn-add").addEventListener("click", () => {
+    const sel = document.getElementById("prod-select");
+    const qtyInput = document.getElementById("qty-input");
+    const name = sel.value;
+    const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+    const existing = order.find((l) => l.name === name);
+    if (existing) existing.qty += qty;
+    else order.push({ name, qty });
+    saveOrder(order);
+    renderOrder();
+    qtyInput.value = 1;
+  });
+
+  populateSelect();
+  renderPriceTable();
+  renderOrder();
+</script>
