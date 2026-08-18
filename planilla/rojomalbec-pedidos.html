@@ -268,7 +268,7 @@
   <header class="page">
     <div class="eyebrow">Rojo Malbec · Sales, Blends e Infusiones</div>
     <h1>Sistema de pedidos y ganancia</h1>
-    <p class="sub">Cargá el precio Ref de tu proveedor una vez, armá el pedido eligiendo productos y cantidades, y mirá en vivo cuánto te tienen que pagar, cuánto le pagás al proveedor y cuál es tu ganancia.</p>
+    <p class="sub">Armá el pedido eligiendo productos y cantidades, y mirá en vivo cuánto te tienen que pagar, cuánto le pagás al proveedor y cuál es tu ganancia. Los precios de venta y de costo (Ref) ya están cargados.</p>
   </header>
 
   <section id="summary">
@@ -332,7 +332,7 @@
 
   <section id="prices">
     <h2>Lista de precios</h2>
-    <p class="section-hint">El precio de venta viene del catálogo Rojo Malbec. Completá el precio Ref de tu proveedor (columna amarilla) — se guarda en este navegador.</p>
+    <p class="section-hint">Precio de venta y precio Ref (proveedor) del catálogo. Si un costo cambia, editalo en la columna amarilla — el ajuste se guarda en este navegador.</p>
     <div class="card">
       <div class="price-table">
         <table>
@@ -352,36 +352,47 @@
   </section>
 
   <footer class="note">
-    Precios de venta: Catálogo Rojo Malbec. Precios Ref: cargados manualmente por vos desde preventa-rojomalbec.streamlit.app — se guardan solo en este navegador (localStorage), no se envían a ningún servidor.
+    Precios de venta y Ref (proveedor): cargados desde tu planilla Sistema_Pedidos_RojoMalbec.xlsx. Si editás un precio Ref acá, el cambio se guarda solo en este navegador (localStorage), no se envía a ningún servidor.
   </footer>
 </div>
 
 <script>
   const PRODUCTS = [
-    { cat: "Pimientas", name: "Pimienta Roja y Pimienta Larga", precio: 20000 },
-    { cat: "Pimientas", name: "Pimienta Verde de Autor", precio: 8500 },
-    { cat: "Tés", name: "Rooibos: Ambar Africano", precio: 7500 },
-    { cat: "Tés", name: "Te Karak", precio: 7500 },
-    { cat: "Tés", name: "Te Pu-Erh Rojo Malbec", precio: 7500 },
-    { cat: "Vital", name: "VITAL TIPO QUESO · Perfil Parmesano Reserva", precio: 7500 },
-    { cat: "Vital", name: "Vital Caldo", precio: 7500 },
-    { cat: "Blends", name: "AJO A LAS HIERBAS GOURMET", precio: 5500 },
-    { cat: "Blends", name: "BBQ", precio: 5500 },
-    { cat: "Blends", name: "Curry Colombo", precio: 5500 },
-    { cat: "Blends", name: "España Profunda", precio: 7500 },
-    { cat: "Blends", name: "Glühwein", precio: 7500 },
-    { cat: "Blends", name: "Mole Mexicano", precio: 5500 },
-    { cat: "Blends", name: "Nanami Togarashi", precio: 5500 },
-    { cat: "Blends", name: "Panch Phoron", precio: 7500 },
-    { cat: "Blends", name: "Sloopy Joe", precio: 5500 },
-    { cat: "Blends", name: "ZA'ATAR", precio: 5500 },
-    { cat: "Sales", name: "Sal British", precio: 6000 },
-    { cat: "Sales", name: "Sal Esvanetian", precio: 6000 },
-    { cat: "Sales", name: "Sal Negra Tipo Hawaiana", precio: 6000 },
-    { cat: "Sales", name: "Sal al Malbec", precio: 6000 },
-    { cat: "Sales", name: "Sal de Limon y Chile (Suave)", precio: 6000 },
-    { cat: "Sales", name: "Sal de Rosas y Romero", precio: 6000 },
-    { cat: "Sales", name: "Sal del Desierto", precio: 11500 },
+    { cat: "Pimientas", name: "Pimienta Roja y Pimienta Larga", precio: 20000, refDefault: 12086 },
+    { cat: "Pimientas", name: "Pimienta Verde de Autor", precio: 13500, refDefault: 11984 },
+    { cat: "Pimientas", name: "Pimienta Negra de Autor", precio: 13500, refDefault: 11862 },
+    { cat: "Tés", name: "Rooibos: Ambar Africano", precio: 7500, refDefault: 6488 },
+    { cat: "Tés", name: "Té Verde del Zoco", precio: 7500, refDefault: 6506 },
+    { cat: "Tés", name: "Te Karak", precio: 7500, refDefault: 6536 },
+    { cat: "Tés", name: "Te Pu-Erh Rojo Malbec", precio: 7500, refDefault: 6522 },
+    { cat: "Vital", name: "VITAL TIPO QUESO · Perfil Parmesano Reserva", precio: 6500, refDefault: 5608 },
+    { cat: "Vital", name: "Vital Caldo", precio: 6500, refDefault: 5640 },
+    { cat: "Vital", name: "Vital Citrus", precio: 6500, refDefault: 4438 },
+    { cat: "Vital", name: "Vital Criollo", precio: 6500, refDefault: 4207 },
+    { cat: "Vital", name: "Vital India", precio: 6500, refDefault: 4312 },
+    { cat: "Vital", name: "Vital Italia", precio: 6500, refDefault: 4309 },
+    { cat: "Vital", name: "Vital Parrillera", precio: 6500, refDefault: 5604 },
+    { cat: "Blends", name: "Dry Hot Honey", precio: 7500, refDefault: 6000 },
+    { cat: "Blends", name: "AJO A LAS HIERBAS GOURMET", precio: 5500, refDefault: 4112 },
+    { cat: "Blends", name: "BBQ", precio: 5500, refDefault: 4033 },
+    { cat: "Blends", name: "Criolla Deshidratada", precio: 6500, refDefault: 5029 },
+    { cat: "Blends", name: "Curry Colombo", precio: 5500, refDefault: 4098 },
+    { cat: "Blends", name: "España Profunda", precio: 6500, refDefault: 5077 },
+    { cat: "Blends", name: "Glühwein", precio: 6500, refDefault: 5000 },
+    { cat: "Blends", name: "Mole Mexicano", precio: 5500, refDefault: 4068 },
+    { cat: "Blends", name: "Nanami Togarashi", precio: 5500, refDefault: 4081 },
+    { cat: "Blends", name: "Panch Phoron", precio: 7500, refDefault: 6015 },
+    { cat: "Blends", name: "Pesto Siciliano con Pistacho", precio: 6500, refDefault: 4987 },
+    { cat: "Blends", name: "Sloopy Joe", precio: 5500, refDefault: 4004 },
+    { cat: "Blends", name: "Tandoori Masala", precio: 5500, refDefault: 3180 },
+    { cat: "Blends", name: "ZA'ATAR", precio: 5500, refDefault: 4194 },
+    { cat: "Sales", name: "Sal British", precio: 5500, refDefault: 3241 },
+    { cat: "Sales", name: "Sal Esvanetian", precio: 5000, refDefault: 3201 },
+    { cat: "Sales", name: "Sal Negra Tipo Hawaiana", precio: 5000, refDefault: 3153 },
+    { cat: "Sales", name: "Sal al Malbec", precio: 5000, refDefault: 3403 },
+    { cat: "Sales", name: "Sal de Limon y Chile (Suave)", precio: 5000, refDefault: 3275 },
+    { cat: "Sales", name: "Sal de Rosas y Romero", precio: 5000, refDefault: 3400 },
+    { cat: "Sales", name: "Sal del Desierto", precio: 9500, refDefault: 8028 },
   ];
 
   const REF_KEY = "rojomalbec_ref_prices_v1";
@@ -414,9 +425,10 @@
     return (n * 100).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
   };
 
-  function refFor(name) {
-    const v = refPrices[name];
-    return typeof v === "number" && v > 0 ? v : null;
+  function refFor(product) {
+    const override = refPrices[product.name];
+    if (typeof override === "number" && override > 0) return override;
+    return typeof product.refDefault === "number" && product.refDefault > 0 ? product.refDefault : null;
   }
 
   function renderPriceTable() {
@@ -431,7 +443,8 @@
         catRow.innerHTML = `<td colspan="5">${currentCat}</td>`;
         tbody.appendChild(catRow);
       }
-      const ref = refFor(p.name);
+      const ref = refFor(p);
+      const isOverride = typeof refPrices[p.name] === "number" && refPrices[p.name] > 0;
       const gan = ref !== null ? p.precio - ref : null;
       const ganPct = ref !== null ? gan / p.precio : null;
 
@@ -439,7 +452,7 @@
       tr.innerHTML = `
         <td class="prod-name">${p.name}</td>
         <td class="num">${money(p.precio)}</td>
-        <td class="num"><input type="number" class="ref-input" data-name="${p.name.replace(/"/g, '&quot;')}" min="0" step="1" placeholder="Cargar" value="${ref !== null ? ref : ""}" aria-label="Precio Ref proveedor para ${p.name}" /></td>
+        <td class="num"><input type="number" class="ref-input" data-name="${p.name.replace(/"/g, '&quot;')}" min="0" step="1" placeholder="Cargar" value="${ref !== null ? ref : ""}" aria-label="Precio Ref proveedor para ${p.name}" title="${isOverride ? 'Editado manualmente' : 'Valor de la planilla'}" /></td>
         <td class="num">${gan !== null ? money(gan) : "—"}</td>
         <td class="num">${ganPct !== null ? `<span class="pill ${ganPct >= 0 ? 'good' : 'bad'}">${pct(ganPct)}</span>` : '<span class="pill muted">Falta Ref</span>'}</td>
       `;
@@ -494,7 +507,7 @@
     order.forEach((line, idx) => {
       const product = PRODUCTS.find((p) => p.name === line.name);
       if (!product) return;
-      const ref = refFor(product.name);
+      const ref = refFor(product);
       const subVenta = product.precio * line.qty;
       const subProveedor = ref !== null ? ref * line.qty : null;
       const gan = subProveedor !== null ? subVenta - subProveedor : null;
