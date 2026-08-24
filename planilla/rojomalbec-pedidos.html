@@ -248,6 +248,78 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Pasar pedido / WhatsApp */
+  .order-actions {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25D366;
+    color: #0B3D22;
+  }
+  .btn-whatsapp:hover { filter: brightness(1.05); }
+  .btn-whatsapp:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+  }
+  .order-actions-hint { font-size: 12.5px; color: var(--ink-soft); margin: 0; }
+
+  .wa-panel {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .wa-panel-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .wa-textarea {
+    width: 100%;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .wa-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-wa-open {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 9px 4px;
+  }
+  .btn-wa-open:hover { text-decoration: underline; }
+  .wa-copied {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--good);
+  }
+
   footer.note {
     margin-top: 30px;
     font-size: 12.5px;
@@ -326,6 +398,22 @@
             </tr>
           </tfoot>
         </table>
+      </div>
+      <div class="order-actions">
+        <button class="btn-whatsapp" id="btn-pasar-pedido">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.5-.3z"/><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Pasar pedido a mi proveedor
+        </button>
+        <p class="order-actions-hint" id="order-actions-hint">Genera el mensaje con producto, cantidad y precio de proveedor para copiar y pegar en WhatsApp.</p>
+      </div>
+      <div class="wa-panel" id="wa-panel" hidden>
+        <label class="wa-panel-label" for="wa-text">Mensaje listo para tu proveedor</label>
+        <textarea id="wa-text" class="wa-textarea" readonly rows="10"></textarea>
+        <div class="wa-panel-actions">
+          <button class="btn-add" id="btn-copiar">Copiar mensaje</button>
+          <a class="btn-wa-open" id="link-abrir-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <span class="wa-copied" id="wa-copied" hidden>¡Copiado!</span>
+        </div>
       </div>
     </div>
   </section>
@@ -548,7 +636,67 @@
         renderOrder();
       });
     });
+
+    const btnPasar = document.getElementById("btn-pasar-pedido");
+    btnPasar.disabled = order.length === 0;
+    document.getElementById("wa-panel").hidden = true;
   }
+
+  function buildWhatsappText() {
+    const fecha = new Date().toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    const lines = [`Pedido Rojo Malbec — ${fecha}`, ""];
+    let total = 0;
+    let faltaRef = false;
+
+    order.forEach((line) => {
+      const product = PRODUCTS.find((p) => p.name === line.name);
+      if (!product) return;
+      const ref = refFor(product);
+      if (ref === null) {
+        faltaRef = true;
+        lines.push(`• ${product.name} x${line.qty} — precio Ref sin cargar`);
+        return;
+      }
+      const subtotal = ref * line.qty;
+      total += subtotal;
+      lines.push(`• ${product.name} x${line.qty} — ${money(ref)} c/u — ${money(subtotal)}`);
+    });
+
+    lines.push("");
+    lines.push(`Total a pagar: ${money(total)}`);
+    if (faltaRef) {
+      lines.push("");
+      lines.push("(*) Hay productos sin precio Ref cargado, revisar antes de enviar.");
+    }
+    return lines.join("\n");
+  }
+
+  document.getElementById("btn-pasar-pedido").addEventListener("click", () => {
+    if (order.length === 0) return;
+    const text = buildWhatsappText();
+    const textarea = document.getElementById("wa-text");
+    textarea.value = text;
+    document.getElementById("wa-panel").hidden = false;
+    document.getElementById("link-abrir-wa").href = "https://wa.me/?text=" + encodeURIComponent(text);
+    document.getElementById("wa-copied").hidden = true;
+    textarea.focus();
+    textarea.select();
+    document.getElementById("wa-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("btn-copiar").addEventListener("click", async () => {
+    const textarea = document.getElementById("wa-text");
+    const copiedTag = document.getElementById("wa-copied");
+    try {
+      await navigator.clipboard.writeText(textarea.value);
+    } catch (e) {
+      textarea.focus();
+      textarea.select();
+      document.execCommand("copy");
+    }
+    copiedTag.hidden = false;
+    setTimeout(() => { copiedTag.hidden = true; }, 2200);
+  });
 
   document.getElementById("btn-add").addEventListener("click", () => {
     const sel = document.getElementById("prod-select");
