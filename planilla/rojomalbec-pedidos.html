@@ -179,6 +179,133 @@
   }
   input.ref-input::placeholder { color: var(--ink-soft); opacity: 0.7; }
 
+  input.venta-input {
+    width: 100px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  input.venta-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    background: var(--surface);
+  }
+
+  input.qty-cell-input {
+    width: 64px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    padding: 6px 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  input.qty-cell-input:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  .btn-delete-product {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+  .btn-delete-product:hover { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-soft); }
+
+  .badge-custom {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  /* Agregar producto */
+  .add-product-form {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .field input, .field select {
+    font-size: 14px;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .field.name { flex: 1 1 220px; min-width: 180px; }
+  .field.cat { flex: 0 1 150px; min-width: 130px; }
+  .field.price { width: 110px; }
+  .add-product-error {
+    width: 100%;
+    font-size: 12.5px;
+    color: var(--bad);
+    margin: 0;
+  }
+
+  /* Comentarios */
+  .comments-block {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .comments-block label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .comments-textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    resize: vertical;
+  }
+  .comments-textarea:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+
   .pill {
     display: inline-block;
     padding: 2px 9px;
@@ -399,6 +526,10 @@
           </tfoot>
         </table>
       </div>
+      <div class="comments-block">
+        <label for="comments-input">Comentarios (se incluyen en el mensaje del pedido)</label>
+        <textarea id="comments-input" class="comments-textarea" rows="2" placeholder="Ej: entregar antes del viernes, dejar en depósito, etc."></textarea>
+      </div>
       <div class="order-actions">
         <button class="btn-whatsapp" id="btn-pasar-pedido">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.5-.3z"/><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
@@ -420,8 +551,29 @@
 
   <section id="prices">
     <h2>Lista de precios</h2>
-    <p class="section-hint">Precio de venta y precio Ref (proveedor) del catálogo. Si un costo cambia, editalo en la columna amarilla — el ajuste se guarda en este navegador.</p>
+    <p class="section-hint">Precio de venta y precio Ref (proveedor) del catálogo. Tocá cualquiera de los dos precios para editarlo — el cambio se guarda en este navegador.</p>
     <div class="card">
+      <div class="add-product-form">
+        <div class="field cat">
+          <label for="new-prod-cat">Categoría</label>
+          <input id="new-prod-cat" type="text" list="cat-list" placeholder="Ej: Blends" />
+          <datalist id="cat-list"></datalist>
+        </div>
+        <div class="field name">
+          <label for="new-prod-name">Producto nuevo</label>
+          <input id="new-prod-name" type="text" placeholder="Nombre del producto" />
+        </div>
+        <div class="field price">
+          <label for="new-prod-venta">Precio venta</label>
+          <input id="new-prod-venta" type="number" min="0" step="1" placeholder="$" />
+        </div>
+        <div class="field price">
+          <label for="new-prod-ref">Precio Ref</label>
+          <input id="new-prod-ref" type="number" min="0" step="1" placeholder="$" />
+        </div>
+        <button class="btn-add" id="btn-add-product">Agregar producto</button>
+        <p class="add-product-error" id="add-product-error" hidden></p>
+      </div>
       <div class="price-table">
         <table>
           <thead>
@@ -431,6 +583,7 @@
               <th class="num">Precio Ref (proveedor)</th>
               <th class="num">Ganancia unit.</th>
               <th class="num">Margen %</th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="price-body"></tbody>
@@ -445,7 +598,7 @@
 </div>
 
 <script>
-  const PRODUCTS = [
+  const BASE_PRODUCTS = [
     { cat: "Pimientas", name: "Pimienta Roja y Pimienta Larga", precio: 20000, refDefault: 12086 },
     { cat: "Pimientas", name: "Pimienta Verde de Autor", precio: 13500, refDefault: 11984 },
     { cat: "Pimientas", name: "Pimienta Negra de Autor", precio: 13500, refDefault: 11862 },
@@ -484,25 +637,36 @@
   ];
 
   const REF_KEY = "rojomalbec_ref_prices_v1";
+  const VENTA_KEY = "rojomalbec_venta_prices_v1";
   const ORDER_KEY = "rojomalbec_order_v1";
+  const CUSTOM_PRODUCTS_KEY = "rojomalbec_custom_products_v1";
+  const COMMENTS_KEY = "rojomalbec_comments_v1";
 
-  function loadRefs() {
-    try { return JSON.parse(localStorage.getItem(REF_KEY)) || {}; }
-    catch (e) { return {}; }
+  function loadJSON(key, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      return v === null || v === undefined ? fallback : v;
+    } catch (e) { return fallback; }
   }
-  function saveRefs(refs) {
-    localStorage.setItem(REF_KEY, JSON.stringify(refs));
-  }
-  function loadOrder() {
-    try { return JSON.parse(localStorage.getItem(ORDER_KEY)) || []; }
-    catch (e) { return []; }
-  }
-  function saveOrder(order) {
-    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+  function saveJSON(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
   }
 
-  let refPrices = loadRefs();
-  let order = loadOrder();
+  let refPrices = loadJSON(REF_KEY, {});
+  let ventaPrices = loadJSON(VENTA_KEY, {});
+  let order = loadJSON(ORDER_KEY, []);
+  let customProducts = loadJSON(CUSTOM_PRODUCTS_KEY, []);
+  let comments = localStorage.getItem(COMMENTS_KEY) || "";
+
+  const saveRefs = () => saveJSON(REF_KEY, refPrices);
+  const saveVentas = () => saveJSON(VENTA_KEY, ventaPrices);
+  const saveOrder = () => saveJSON(ORDER_KEY, order);
+  const saveCustomProducts = () => saveJSON(CUSTOM_PRODUCTS_KEY, customProducts);
+  const saveComments = () => localStorage.setItem(COMMENTS_KEY, comments);
+
+  function getProducts() {
+    return [...BASE_PRODUCTS, ...customProducts];
+  }
 
   const money = (n) => {
     if (!isFinite(n)) return "—";
@@ -519,30 +683,41 @@
     return typeof product.refDefault === "number" && product.refDefault > 0 ? product.refDefault : null;
   }
 
+  function ventaFor(product) {
+    const override = ventaPrices[product.name];
+    if (typeof override === "number" && override > 0) return override;
+    return typeof product.precio === "number" && product.precio > 0 ? product.precio : null;
+  }
+
   function renderPriceTable() {
     const tbody = document.getElementById("price-body");
     tbody.innerHTML = "";
     let currentCat = null;
-    for (const p of PRODUCTS) {
+    const products = getProducts();
+    const cats = [...new Set(products.map((p) => p.cat))];
+    document.getElementById("cat-list").innerHTML = cats.map((c) => `<option value="${c}"></option>`).join("");
+
+    for (const p of products) {
       if (p.cat !== currentCat) {
         currentCat = p.cat;
         const catRow = document.createElement("tr");
         catRow.className = "cat-row";
-        catRow.innerHTML = `<td colspan="5">${currentCat}</td>`;
+        catRow.innerHTML = `<td colspan="6">${currentCat}</td>`;
         tbody.appendChild(catRow);
       }
+      const venta = ventaFor(p);
       const ref = refFor(p);
-      const isOverride = typeof refPrices[p.name] === "number" && refPrices[p.name] > 0;
-      const gan = ref !== null ? p.precio - ref : null;
-      const ganPct = ref !== null ? gan / p.precio : null;
+      const gan = venta !== null && ref !== null ? venta - ref : null;
+      const ganPct = gan !== null && venta ? gan / venta : null;
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="prod-name">${p.name}</td>
-        <td class="num">${money(p.precio)}</td>
-        <td class="num"><input type="number" class="ref-input" data-name="${p.name.replace(/"/g, '&quot;')}" min="0" step="1" placeholder="Cargar" value="${ref !== null ? ref : ""}" aria-label="Precio Ref proveedor para ${p.name}" title="${isOverride ? 'Editado manualmente' : 'Valor de la planilla'}" /></td>
+        <td class="prod-name">${p.name}${p.custom ? '<span class="badge-custom">Nuevo</span>' : ""}</td>
+        <td class="num"><input type="number" class="venta-input" data-name="${p.name.replace(/"/g, '&quot;')}" min="0" step="1" placeholder="Cargar" value="${venta !== null ? venta : ""}" aria-label="Precio de venta para ${p.name}" /></td>
+        <td class="num"><input type="number" class="ref-input" data-name="${p.name.replace(/"/g, '&quot;')}" min="0" step="1" placeholder="Cargar" value="${ref !== null ? ref : ""}" aria-label="Precio Ref proveedor para ${p.name}" /></td>
         <td class="num">${gan !== null ? money(gan) : "—"}</td>
-        <td class="num">${ganPct !== null ? `<span class="pill ${ganPct >= 0 ? 'good' : 'bad'}">${pct(ganPct)}</span>` : '<span class="pill muted">Falta Ref</span>'}</td>
+        <td class="num">${ganPct !== null ? `<span class="pill ${ganPct >= 0 ? 'good' : 'bad'}">${pct(ganPct)}</span>` : '<span class="pill muted">Falta precio</span>'}</td>
+        <td>${p.custom ? `<button class="btn-delete-product" data-name="${p.name.replace(/"/g, '&quot;')}" aria-label="Eliminar ${p.name}">Eliminar</button>` : ""}</td>
       `;
       tbody.appendChild(tr);
     }
@@ -556,30 +731,62 @@
         } else {
           refPrices[name] = val;
         }
-        saveRefs(refPrices);
+        saveRefs();
         renderPriceTable();
         renderOrder();
+      });
+    });
+
+    tbody.querySelectorAll(".venta-input").forEach((input) => {
+      input.addEventListener("input", (e) => {
+        const name = e.target.dataset.name;
+        const val = parseFloat(e.target.value);
+        if (e.target.value === "" || isNaN(val)) {
+          delete ventaPrices[name];
+        } else {
+          ventaPrices[name] = val;
+        }
+        saveVentas();
+        renderPriceTable();
+        renderOrder();
+        populateSelect();
+      });
+    });
+
+    tbody.querySelectorAll(".btn-delete-product").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const name = e.target.dataset.name;
+        customProducts = customProducts.filter((p) => p.name !== name);
+        saveCustomProducts();
+        order = order.filter((l) => l.name !== name);
+        saveOrder();
+        renderPriceTable();
+        renderOrder();
+        populateSelect();
       });
     });
   }
 
   function populateSelect() {
     const sel = document.getElementById("prod-select");
+    const previous = sel.value;
     sel.innerHTML = "";
     let currentCat = null;
     let optgroup = null;
-    for (const p of PRODUCTS) {
+    for (const p of getProducts()) {
       if (p.cat !== currentCat) {
         currentCat = p.cat;
         optgroup = document.createElement("optgroup");
         optgroup.label = currentCat;
         sel.appendChild(optgroup);
       }
+      const venta = ventaFor(p);
       const opt = document.createElement("option");
       opt.value = p.name;
-      opt.textContent = `${p.name} — ${money(p.precio)}`;
+      opt.textContent = `${p.name} — ${venta !== null ? money(venta) : "sin precio"}`;
       optgroup.appendChild(opt);
     }
+    if ([...sel.options].some((o) => o.value === previous)) sel.value = previous;
   }
 
   function renderOrder() {
@@ -591,26 +798,28 @@
     }
 
     let totalVenta = 0, totalProveedor = 0, refFaltante = false;
+    const products = getProducts();
 
     order.forEach((line, idx) => {
-      const product = PRODUCTS.find((p) => p.name === line.name);
+      const product = products.find((p) => p.name === line.name);
       if (!product) return;
+      const venta = ventaFor(product);
       const ref = refFor(product);
-      const subVenta = product.precio * line.qty;
+      const subVenta = venta !== null ? venta * line.qty : null;
       const subProveedor = ref !== null ? ref * line.qty : null;
-      const gan = subProveedor !== null ? subVenta - subProveedor : null;
+      const gan = subVenta !== null && subProveedor !== null ? subVenta - subProveedor : null;
 
-      totalVenta += subVenta;
+      if (subVenta !== null) totalVenta += subVenta;
       if (subProveedor !== null) totalProveedor += subProveedor;
-      else refFaltante = true;
+      if (ref === null) refFaltante = true;
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td class="prod-name">${product.name}</td>
-        <td class="num">${line.qty}</td>
-        <td class="num">${money(product.precio)}</td>
+        <td class="num"><input type="number" class="qty-cell-input" data-idx="${idx}" min="1" step="1" value="${line.qty}" aria-label="Cantidad de ${product.name}" /></td>
+        <td class="num">${venta !== null ? money(venta) : "—"}</td>
         <td class="num">${ref !== null ? money(ref) : '<span class="pill muted">Falta Ref</span>'}</td>
-        <td class="num">${money(subVenta)}</td>
+        <td class="num">${subVenta !== null ? money(subVenta) : "—"}</td>
         <td class="num">${subProveedor !== null ? money(subProveedor) : "—"}</td>
         <td class="num">${gan !== null ? `<span class="pill ${gan >= 0 ? 'good' : 'bad'}">${money(gan)}</span>` : "—"}</td>
         <td><button class="btn-remove" data-idx="${idx}" aria-label="Quitar ${product.name} del pedido">Quitar</button></td>
@@ -632,7 +841,17 @@
       btn.addEventListener("click", (e) => {
         const idx = parseInt(e.target.dataset.idx, 10);
         order.splice(idx, 1);
-        saveOrder(order);
+        saveOrder();
+        renderOrder();
+      });
+    });
+
+    tbody.querySelectorAll(".qty-cell-input").forEach((input) => {
+      input.addEventListener("change", (e) => {
+        const idx = parseInt(e.target.dataset.idx, 10);
+        const val = Math.max(1, parseInt(e.target.value, 10) || 1);
+        order[idx].qty = val;
+        saveOrder();
         renderOrder();
       });
     });
@@ -647,9 +866,10 @@
     const lines = [`Pedido Rojo Malbec — ${fecha}`, ""];
     let total = 0;
     let faltaRef = false;
+    const products = getProducts();
 
     order.forEach((line) => {
-      const product = PRODUCTS.find((p) => p.name === line.name);
+      const product = products.find((p) => p.name === line.name);
       if (!product) return;
       const ref = refFor(product);
       if (ref === null) {
@@ -667,6 +887,11 @@
     if (faltaRef) {
       lines.push("");
       lines.push("(*) Hay productos sin precio Ref cargado, revisar antes de enviar.");
+    }
+    const commentText = (comments || "").trim();
+    if (commentText) {
+      lines.push("");
+      lines.push(`Comentarios: ${commentText}`);
     }
     return lines.join("\n");
   }
@@ -702,13 +927,70 @@
     const sel = document.getElementById("prod-select");
     const qtyInput = document.getElementById("qty-input");
     const name = sel.value;
+    if (!name) return;
     const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
     const existing = order.find((l) => l.name === name);
     if (existing) existing.qty += qty;
     else order.push({ name, qty });
-    saveOrder(order);
+    saveOrder();
     renderOrder();
     qtyInput.value = 1;
+  });
+
+  document.getElementById("comments-input").value = comments;
+  document.getElementById("comments-input").addEventListener("input", (e) => {
+    comments = e.target.value;
+    saveComments();
+  });
+
+  document.getElementById("btn-add-product").addEventListener("click", () => {
+    const catInput = document.getElementById("new-prod-cat");
+    const nameInput = document.getElementById("new-prod-name");
+    const ventaInput = document.getElementById("new-prod-venta");
+    const refInput = document.getElementById("new-prod-ref");
+    const errorEl = document.getElementById("add-product-error");
+    errorEl.hidden = true;
+
+    const cat = catInput.value.trim() || "Otros";
+    const name = nameInput.value.trim();
+    const venta = parseFloat(ventaInput.value);
+    const ref = parseFloat(refInput.value);
+
+    if (!name) {
+      errorEl.textContent = "Ponele un nombre al producto.";
+      errorEl.hidden = false;
+      nameInput.focus();
+      return;
+    }
+    if (getProducts().some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+      errorEl.textContent = "Ya existe un producto con ese nombre.";
+      errorEl.hidden = false;
+      nameInput.focus();
+      return;
+    }
+    if (isNaN(venta) || venta <= 0) {
+      errorEl.textContent = "Cargá un precio de venta válido.";
+      errorEl.hidden = false;
+      ventaInput.focus();
+      return;
+    }
+
+    customProducts.push({
+      cat,
+      name,
+      precio: venta,
+      refDefault: !isNaN(ref) && ref > 0 ? ref : null,
+      custom: true,
+    });
+    saveCustomProducts();
+    renderPriceTable();
+    populateSelect();
+
+    catInput.value = "";
+    nameInput.value = "";
+    ventaInput.value = "";
+    refInput.value = "";
+    nameInput.focus();
   });
 
   populateSelect();
